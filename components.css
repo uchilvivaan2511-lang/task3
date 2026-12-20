@@ -1,0 +1,128 @@
+/* ============================================================
+   Hearth Coffee components. Every value is a var(--token).
+   The .is-hover / .is-active / .is-focus classes copy the real
+   states so the demo page can show them without a mouse.
+   ============================================================ */
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading);
+  color: var(--on-brand);
+  background: var(--brand);
+  border: var(--border-width) solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background var(--speed), border-color var(--speed), transform var(--speed), box-shadow var(--speed);
+}
+.btn:hover, .btn.is-hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(var(--lift));
+}
+.btn:active, .btn.is-active {
+  background: var(--brand-active);
+  border-color: var(--brand-active);
+  box-shadow: none;
+  transform: none;
+}
+.btn:disabled {
+  color: var(--disabled-text);
+  background: var(--disabled-bg);
+  border-color: var(--disabled-bg);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.btn:focus-visible, .btn.is-focus {
+  outline: var(--ring-width) solid var(--focus);
+  outline-offset: var(--ring-offset);
+}
+
+/* ---------- Text input ---------- */
+.label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+.field {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: var(--leading);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color var(--speed), background var(--speed);
+}
+.field::placeholder { color: var(--muted); }
+.field:hover { border-color: var(--muted); }
+.field:not(:placeholder-shown) { border-color: var(--ink); }      /* filled */
+.field:focus, .field.is-focus {
+  border-color: var(--brand);
+  outline: var(--ring-width) solid var(--focus);
+  outline-offset: var(--ring-offset);
+}
+.field.field--error {                                             /* wins by coming later */
+  border-color: var(--error);
+  background: var(--error-tint);
+}
+.field-message {
+  display: none;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--error);
+}
+.field--error ~ .field-message { display: block; }
+
+/* ---------- Card (the button inside is the normal .btn) ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+.card:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-md); }
+.card__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  font-size: calc(var(--text-xl) * 1.5);
+  background:
+    radial-gradient(circle at 85% 15%, var(--brand-wash) 0 22%, transparent 23%),
+    linear-gradient(135deg, var(--brand-tint), var(--brand-wash));
+}
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+.card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: var(--leading);
+}
+.card__text {
+  flex: 1;                /* pushes the button to the bottom of every card */
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+}

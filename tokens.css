@@ -1,0 +1,55 @@
+/* ============================================================
+   Hearth Coffee tokens. The ONLY file where raw values live.
+   Components read these with var(--name) and never type a colour,
+   spacing value or font size themselves.
+   ============================================================ */
+:root {
+  /* Core colours: two neutrals, one brand, one error */
+  --ink: #2b211c;
+  --paper: #faf6f1;
+  --brand: #b04a24;
+  --error: #b3261e;
+
+  /* Colours worked out from the core four. Change --brand and these follow. */
+  --on-brand: var(--paper);                                   /* text on a brand background */
+  --brand-hover: color-mix(in srgb, var(--brand) 85%, var(--ink));
+  --brand-active: color-mix(in srgb, var(--brand) 68%, var(--ink));
+  --brand-tint: color-mix(in srgb, var(--brand) 14%, var(--paper));
+  --brand-wash: color-mix(in srgb, var(--brand) 32%, var(--paper));
+  --error-tint: color-mix(in srgb, var(--error) 7%, #fff);
+  --surface: color-mix(in srgb, var(--paper) 45%, #fff);      /* cards and inputs */
+  --line: color-mix(in srgb, var(--ink) 20%, var(--paper));   /* quiet borders */
+  --muted: color-mix(in srgb, var(--ink) 62%, var(--paper));  /* secondary text */
+  --disabled-bg: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  --disabled-text: color-mix(in srgb, var(--ink) 45%, var(--paper));
+  --focus: var(--ink);                                        /* focus ring, visible on any brand */
+
+  /* Depth */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 2px 8px color-mix(in srgb, var(--ink) 8%, transparent);
+  --shadow-md: 0 2px 4px color-mix(in srgb, var(--ink) 10%, transparent), 0 14px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+
+  /* Spacing steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+
+  /* Type */
+  --font: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2.5rem;
+  --weight-bold: 700;
+  --leading: 1.5;
+
+  /* Shape and motion */
+  --radius: 0.75rem;
+  --border-width: 2px;
+  --ring-width: 3px;
+  --ring-offset: 3px;
+  --lift: calc(var(--border-width) * -1);
+  --speed: 0.15s;
+}

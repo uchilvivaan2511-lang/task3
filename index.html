@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth Coffee components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Demo page layout only. Still reads from tokens, no raw colours or sizes. */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); font-size: var(--text-md); line-height: var(--leading); color: var(--ink); background: var(--paper); }
+    .wrap { max-width: calc(var(--space-5) * 22); margin: 0 auto; padding: 0 var(--space-4); }
+    :focus-visible { outline: var(--ring-width) solid var(--focus); outline-offset: var(--ring-offset); }
+
+    .hero {
+      padding: var(--space-5) 0;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--brand) 65%, transparent), transparent 48%),
+        radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--brand) 35%, transparent), transparent 42%),
+        var(--ink);
+    }
+    .hero .tag { margin: 0; font-weight: var(--weight-bold); }
+    .hero h1 { margin: var(--space-2) 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.1; }
+    .hero .lede { max-width: calc(var(--space-5) * 12); margin: 0; opacity: 0.85; }
+    .hero nav { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-4); font-weight: var(--weight-bold); }
+    .hero nav a { color: inherit; text-underline-offset: var(--space-1); }
+    .theme { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
+    .theme span { margin-right: var(--space-2); }
+    .theme button {
+      width: calc(var(--space-4) * 1.5);
+      height: calc(var(--space-4) * 1.5);
+      padding: 0;
+      border: var(--border-width) solid var(--paper);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform var(--speed);
+    }
+    .theme button:hover { transform: scale(1.15); }
+    .theme button[aria-pressed="true"] { outline: var(--ring-width) solid var(--paper); outline-offset: var(--ring-offset); }
+
+    .panel { margin: var(--space-5) 0; padding: var(--space-4); background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .panel > h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); }
+    .panel > p { margin: var(--space-1) 0 var(--space-4); color: var(--muted); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-5) * 4), 1fr)); gap: var(--space-3); }
+    .tiles--wide { grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-5) * 5), 1fr)); }
+    .tile { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); margin: 0; padding: var(--space-4) var(--space-3) var(--space-3); background: var(--paper); border-radius: var(--radius); }
+    .tiles--wide .tile { align-items: stretch; }
+    .tile figcaption { margin-top: auto; font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-5) * 5), 1fr)); gap: var(--space-4); }
+
+    .chip { margin: 0; overflow: hidden; background: var(--surface); border: var(--border-width) solid var(--line); border-radius: var(--radius); }
+    .chip i { display: block; height: var(--space-5); background: var(--c); }
+    .chip figcaption { padding: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+    .scale { margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+    .scale div { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--muted); }
+    .scale b { min-width: calc(var(--space-5) * 2); color: var(--ink); }
+    .scale i { height: var(--space-3); background: var(--brand); border-radius: var(--radius); }
+    .type p { margin: 0 0 var(--space-2); }
+    footer { padding: var(--space-4) 0 var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="tag">Hearth Coffee design system</p>
+    <h1>One token. Every component.</h1>
+    <p class="lede">A button, a text input and a card, built from a single file of tokens. Pick a brand colour below and watch all three follow.</p>
+    <div class="theme" id="theme">
+      <span>Brand colour</span>
+      <button type="button" data-brand="" aria-label="Terracotta" aria-pressed="true"></button>
+      <button type="button" data-brand="#2e7d4f" aria-label="Green" aria-pressed="false"></button>
+      <button type="button" data-brand="#1f5f8b" aria-label="Blue" aria-pressed="false"></button>
+      <button type="button" data-brand="#7a3b69" aria-label="Plum" aria-pressed="false"></button>
+    </div>
+    <nav><a href="#tokens">Tokens</a><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#cards">Cards</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" id="tokens">
+    <h2>Tokens</h2>
+    <p>Every value lives in tokens.css. The lighter shades are worked out from the brand colour.</p>
+    <div class="tiles">
+      <figure class="chip"><i style="--c: var(--brand)"></i><figcaption>--brand</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--brand-hover)"></i><figcaption>--brand-hover</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--brand-active)"></i><figcaption>--brand-active</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--brand-tint)"></i><figcaption>--brand-tint</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--ink)"></i><figcaption>--ink</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--paper)"></i><figcaption>--paper</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--muted)"></i><figcaption>--muted</figcaption></figure>
+      <figure class="chip"><i style="--c: var(--error)"></i><figcaption>--error</figcaption></figure>
+    </div>
+    <div class="scale">
+      <div><b>--space-1</b><i style="width: var(--space-1)"></i></div>
+      <div><b>--space-2</b><i style="width: var(--space-2)"></i></div>
+      <div><b>--space-3</b><i style="width: var(--space-3)"></i></div>
+      <div><b>--space-4</b><i style="width: var(--space-4)"></i></div>
+      <div><b>--space-5</b><i style="width: var(--space-5)"></i></div>
+    </div>
+    <div class="scale type">
+      <p style="font-size: var(--text-sm)">--text-sm: Small print and labels</p>
+      <p style="font-size: var(--text-md)">--text-md: Body text for everything else</p>
+      <p style="font-size: var(--text-lg); font-family: var(--font-display)">--text-lg: Headings</p>
+    </div>
+  </section>
+
+  <section class="panel" id="buttons">
+    <h2>Buttons</h2>
+    <p>Five states. Press Tab to see the real focus ring.</p>
+    <div class="tiles">
+      <figure class="tile"><button class="btn" type="button">Order now</button><figcaption>Normal</figcaption></figure>
+      <figure class="tile"><button class="btn is-hover" type="button">Order now</button><figcaption>Hover</figcaption></figure>
+      <figure class="tile"><button class="btn is-active" type="button">Order now</button><figcaption>Active (pressed)</figcaption></figure>
+      <figure class="tile"><button class="btn" type="button" disabled>Order now</button><figcaption>Disabled</figcaption></figure>
+      <figure class="tile"><button class="btn is-focus" type="button">Order now</button><figcaption>Focus ring</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel" id="inputs">
+    <h2>Inputs</h2>
+    <p>Empty, filled, focused, and error with its message. Click into any field to try it.</p>
+    <div class="tiles tiles--wide">
+      <figure class="tile">
+        <div><label class="label" for="in-empty">Email</label>
+        <input class="field" id="in-empty" type="email" placeholder="you@example.com"></div>
+        <figcaption>Empty</figcaption>
+      </figure>
+      <figure class="tile">
+        <div><label class="label" for="in-filled">Email</label>
+        <input class="field" id="in-filled" type="email" placeholder="you@example.com" value="sam@hearth.coffee"></div>
+        <figcaption>Filled</figcaption>
+      </figure>
+      <figure class="tile">
+        <div><label class="label" for="in-focus">Email</label>
+        <input class="field is-focus" id="in-focus" type="email" placeholder="you@example.com"></div>
+        <figcaption>Focused</figcaption>
+      </figure>
+      <figure class="tile">
+        <div><label class="label" for="in-error">Email</label>
+        <input class="field field--error" id="in-error" type="email" placeholder="you@example.com" value="sam@hearth" aria-invalid="true" aria-describedby="in-error-msg">
+        <p class="field-message" id="in-error-msg">Email needs to look like name@example.com</p></div>
+        <figcaption>Error, with message</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel" id="cards">
+    <h2>Cards</h2>
+    <p>Image area, heading, text and the same button as above.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card__image" role="img" aria-label="Placeholder for a photo of the house blend"><span aria-hidden="true">☕</span></div>
+        <div class="card__body">
+          <h3 class="card__title">House Blend</h3>
+          <p class="card__text">Medium roast with notes of toasted nut and cocoa. Our everyday cup.</p>
+          <button class="btn" type="button">Add to order</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__image" role="img" aria-label="Placeholder for a photo of cold brew"><span aria-hidden="true">🧊</span></div>
+        <div class="card__body">
+          <h3 class="card__title">Cold Brew</h3>
+          <p class="card__text">Steeped for sixteen hours, served over ice.</p>
+          <button class="btn" type="button">Add to order</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__image" role="img" aria-label="Placeholder for a photo of a cinnamon bun"><span aria-hidden="true">🥐</span></div>
+        <div class="card__body">
+          <h3 class="card__title">Cinnamon Bun</h3>
+          <p class="card__text">Baked every morning at six. Gone by noon, usually.</p>
+          <button class="btn" type="button" disabled>Sold out</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Hearth Coffee is an invented brand for a design-system exercise.</div></footer>
+
+<script>
+  /* Demo only: swatches set one token, --brand, on the page. Nothing else changes. */
+  const root = document.documentElement;
+  const original = getComputedStyle(root).getPropertyValue('--brand').trim();
+  const swatches = document.querySelectorAll('#theme button');
+  swatches.forEach(b => {
+    b.dataset.brand = b.dataset.brand || original;
+    b.style.background = b.dataset.brand;
+    b.addEventListener('click', () => {
+      root.style.setProperty('--brand', b.dataset.brand);
+      swatches.forEach(s => s.setAttribute('aria-pressed', String(s === b)));
+    });
+  });
+</script>
+</body>
+</html>
